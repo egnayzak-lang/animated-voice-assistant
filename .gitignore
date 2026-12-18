@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Models (downloaded, not committed)
+models/
+*.bin
+*.onnx
+
+# Generated audio, frames and videos
+out/
+*.wav
+*.mp3
+!reports/demo.mp4
+!reports/*.png
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local config with keys
+.env
+configs/local.yaml

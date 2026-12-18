@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>المساعد الصوتي</title>
+<style>
+  :root {
+    --bg: #0b1119;
+    --panel: #141d2b;
+    --panel-2: #1b2637;
+    --text: #e8eef7;
+    --muted: #8fa3bd;
+    --accent: #5ad1c8;
+    --warm: #ffb454;
+    --bad: #ff7a7a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 50% -10%, #16233a 0%, var(--bg) 60%);
+    color: var(--text); font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .app { display: grid; grid-template-columns: 480px minmax(320px, 1fr); gap: 20px; max-width: 1060px; width: 100%; align-items: start; }
+  .face-wrap { position: relative; border-radius: 20px; overflow: hidden; background: #0e1624; box-shadow: 0 24px 60px rgba(0,0,0,.45); align-self: start; line-height: 0; }
+  canvas { display: block; width: 100%; height: auto; }
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--panel); border: 1px solid #223047; border-radius: 16px; padding: 16px 18px; }
+  .card h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: .08em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .transcript { font-size: 20px; line-height: 1.6; min-height: 62px; }
+  .reply { font-size: 19px; line-height: 1.65; min-height: 62px; }
+  .reply .emotion { display: inline-block; margin-inline-start: 8px; font-size: 12px; color: var(--warm); border: 1px solid rgba(255,180,84,.4); border-radius: 999px; padding: 1px 9px; vertical-align: middle; }
+  .muted { color: var(--muted); }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+  button {
+    font: inherit; cursor: pointer; border-radius: 12px; border: 1px solid #2b3b55; background: var(--panel-2);
+    color: var(--text); padding: 11px 16px; transition: background .15s, border-color .15s, transform .05s;
+  }
+  button:hover { background: #223149; }
+  button:active { transform: translateY(1px); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #062421; font-weight: 700; }
+  button.primary.on { background: var(--bad); border-color: var(--bad); color: #2a0808; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  input[type=text] {
+    flex: 1; min-width: 160px; font: inherit; padding: 11px 14px; border-radius: 12px; border: 1px solid #2b3b55;
+    background: #0f1725; color: var(--text);
+  }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { background: #101a29; border: 1px solid #223047; border-radius: 10px; padding: 7px 11px; font-size: 13px; color: var(--muted); }
+  .chip b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .status { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+  .dot.listening { background: var(--warm); }
+  .dot.thinking { background: #7aa2ff; }
+  .dot.speaking { background: var(--accent); }
+  .err { color: var(--bad); font-size: 13px; min-height: 16px; }
+  .hint { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  @media (max-width: 900px) { .app { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="face-wrap"><canvas id="face" width="480" height="480"></canvas></div>
+  <div class="side">
+    <div class="card">
+      <div class="status"><span id="dot" class="dot"></span><span id="status">جاهز</span></div>
+      <div class="controls" style="margin-top:12px">
+        <button id="mic" class="primary">🎙️ اتكلم</button>
+        <button id="stop">⏹️ وقّف</button>
+      </div>
+      <div class="hint" style="margin-top:10px">اضغط «اتكلم» واتكلم عادي؛ هيسكت لوحده لما تسكت. أو اكتب تحت.</div>
+    </div>
+
+    <div class="card">
+      <h2>إنت قلت</h2>
+      <div id="transcript" class="transcript muted">...</div>
+    </div>
+
+    <div class="card">
+      <h2>الرد</h2>
+      <div id="reply" class="reply muted">...</div>
+      <div class="err" id="error"></div>
+    </div>
+
+    <div class="card">
+      <h2>الزمن (مللي ثانية)</h2>
+      <div class="chips">
+        <div class="chip">STT <b id="t-stt">–</b></div>
+        <div class="chip">LLM أول توكن <b id="t-llm">–</b></div>
+        <div class="chip">TTS أول صوت <b id="t-tts">–</b></div>
+        <div class="chip">لأول صوت <b id="t-e2e">–</b></div>
+        <div class="chip">إجمالي <b id="t-total">–</b></div>
+      </div>
+      <div class="hint" style="margin-top:10px">«لأول صوت» من لحظة سكوتك لحد ما أول جزء من الرد جاهز يتشغل.</div>
+    </div>
+
+    <div class="card">
+      <h2>اكتب بدل الكلام</h2>
+      <div class="controls">
+        <input id="text" type="text" placeholder="اكتب رسالة واضغط Enter" />
+        <button id="send">ابعت</button>
+      </div>
+      <div class="hint" style="margin-top:8px">مفيد لو الميك مش شغال، أو لو عايز تجرب الصوت والوش بس.</div>
+    </div>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+{
+  "utterances": 14,
+  "models": {
+    "tiny": {
+      "load_ms": 510.1,
+      "warmup_ms": 501.5,
+      "wer_mean": 0.762,
+      "wer_ar": 0.8474,
+      "cer_mean": 0.3655,
+      "latency_mean_ms": 708.5,
+      "rtf_mean": 0.236,
+      "rows": [
+        {
+          "id": "ar_greet",
+          "language": "ar",
+          "reference": "السلام عليكم، إزيك النهاردة؟",
+          "hypothesis": "أسلام عليكم إزيك من رد.",
+          "wer": 1.0,
+          "cer": 0.32,
+          "latency_ms": 492.2,
+          "audio_s": 3.62,
+          "rtf": 0.136
+        },
+        {
+          "id": "ar_time",
+          "language": "ar",
+          "reference": "عايز أعرف الساعة كام دلوقتي",
+          "hypothesis": "ايز عارف ساتكاً دلوقتي.",
+          "wer": 0.8,
+          "cer": 0.3478,
+          "latency_ms": 503.7,
+          "audio_s": 3.48,
+          "rtf": 0.145
+        },
+        {
+          "id": "ar_math",
+          "language": "ar",
+          "reference": "احسب سبعتاشر زائد خمسة وعشرين",
+          "hypothesis": "وحسب سبائتاشر زائد فمسة واشرين.",
+          "wer": 0.8,
+          "cer": 0.2,
+          "latency_ms": 537.1,
+          "audio_s": 4.03,
+          "rtf": 0.133
+        },
+        {
+          "id": "ar_math2",
+          "language": "ar",
+          "reference": "كام مية مقسوم على أربعة",
+          "hypothesis": "كمية مقصومنا دعربة.",
+          "wer": 1.0,
+          "cer": 0.4211,
+          "latency_ms": 503.8,
+          "audio_s": 2.9,
+          "rtf": 0.173
+        },
+        {
+          "id": "ar_date",
+          "language": "ar",
+          "reference": "النهاردة تاريخ كام؟",
+          "hypothesis": "أنهار دتاريخ كام",
+          "wer": 1.0,
+          "cer": 0.1765,
+          "latency_ms": 475.5,
+          "audio_s": 2.64,
+          "rtf": 0.18
+        },
+        {
+          "id": "ar_name",
+          "language": "ar",
+          "reference": "اسمي عمر",
+          "hypothesis": "أسمي عمر.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 476.9,
+          "audio_s": 1.92,
+          "rtf": 0.248
+        },
+        {
+          "id": "ar_thanks",
+          "language": "ar",
+          "reference": "شكراً جزيلاً على المساعدة",
+          "hypothesis": "شكرا جزيلة ناد المصادة.",
+          "wer": 0.75,
+          "cer": 0.3,
+          "latency_ms": 500.5,
+          "audio_s": 3.14,
+          "rtf": 0.159
+        },
+        {
+          "id": "ar_caps",
+          "language": "ar",
+          "reference": "إنت بتعمل إيه بالظبط؟",
+          "hypothesis": "انا تبتائم إيه بالضبتي.",
+          "wer": 0.75,
+          "cer": 0.3889,
+          "latency_ms": 504.2,
+          "audio_s": 2.76,
+          "rtf": 0.183
+        },
+        {
+          "id": "ar_weather",
+          "language": "ar",
+          "reference": "الجو عامل إيه النهاردة؟",
+          "hypothesis": "الجملة بالعامية المصرية المصرية المصرية.",
+          "wer": 1.25,
+          "cer": 1.05,
+          "latency_ms": 1177.1,
+          "audio_s": 3.1,
+          "rtf": 0.38
+        },
+        {
+          "id": "ar_joke",
+          "language": "ar",
+          "reference": "قوللي نكتة تضحكني",
+          "hypothesis": "كنين كتطنة بحقوني.",
+          "wer": 1.0,
+          "cer": 0.6667,
+          "latency_ms": 2845.8,
+          "audio_s": 2.83,
+          "rtf": 1.005
+        },
+        {
+          "id": "ar_bye",
+          "language": "ar",
+          "reference": "مع السلامة، أشوفك بعدين",
+          "hypothesis": "ماسلامة أشوف كباديني.",
+          "wer": 1.0,
+          "cer": 0.25,
+          "latency_ms": 470.2,
+          "audio_s": 3.43,
+          "rtf": 0.137
+        },
+        {
+          "id": "ar_long",
+          "language": "ar",
+          "reference": "أنا عايز أعرف إنت تقدر تساعدني في إيه، وياريت تقولي بسرعة",
+          "hypothesis": "نعيز عرفو أن التقدر وتسعيدون في إيه، ويرية قولي بصرعة.",
+          "wer": 0.8182,
+          "cer": 0.3404,
+          "latency_ms": 552.1,
+          "audio_s": 6.14,
+          "rtf": 0.09
+        },
+        {
+          "id": "en_time",
+          "language": "en",
+          "reference": "What time is it right now?",
+          "hypothesis": "What time is it right now?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 436.4,
+          "audio_s": 2.35,
+          "rtf": 0.186
+        },
+        {
+          "id": "en_math",
+          "language": "en",
+          "reference": "What is seventeen plus twenty five?",
+          "hypothesis": "What is 17 plus 25?",
+          "wer": 0.5,
+          "cer": 0.6552,
+          "latency_ms": 443.5,
+          "audio_s": 2.93,
+          "rtf": 0.151
+        }
+      ]
+    },
+    "base": {
+      "load_ms": 610.5,
+      "warmup_ms": 958.3,
+      "wer_mean": 0.5769,
+      "wer_ar": 0.6314,
+      "cer_mean": 0.2956,
+      "latency_mean_ms": 2060.6,
+      "rtf_mean": 0.705,
+      "rows": [
+        {
+          "id": "ar_greet",
+          "language": "ar",
+          "reference": "السلام عليكم، إزيك النهاردة؟",
+          "hypothesis": "السلام عليكم، ازيك النهر.",
+          "wer": 0.25,
+          "cer": 0.16,
+          "latency_ms": 1023.2,
+          "audio_s": 3.62,
+          "rtf": 0.282
+        },
+        {
+          "id": "ar_time",
+          "language": "ar",
+          "reference": "عايز أعرف الساعة كام دلوقتي",
+          "hypothesis": "عايز عرف الساعة كمد الوقتي.",
+          "wer": 0.6,
+          "cer": 0.1304,
+          "latency_ms": 1040.3,
+          "audio_s": 3.48,
+          "rtf": 0.299
+        },
+        {
+          "id": "ar_math",
+          "language": "ar",
+          "reference": "احسب سبعتاشر زائد خمسة وعشرين",
+          "hypothesis": "وحسب سبيتاش الزائد 510.",
+          "wer": 1.0,
+          "cer": 0.56,
+          "latency_ms": 1032.7,
+          "audio_s": 4.03,
+          "rtf": 0.256
+        },
+        {
+          "id": "ar_math2",
+          "language": "ar",
+          "reference": "كام مية مقسوم على أربعة",
+          "hypothesis": "كمية مقصومون عده أرباء.",
+          "wer": 1.0,
+          "cer": 0.4737,
+          "latency_ms": 1037.8,
+          "audio_s": 2.9,
+          "rtf": 0.357
+        },
+        {
+          "id": "ar_date",
+          "language": "ar",
+          "reference": "النهاردة تاريخ كام؟",
+          "hypothesis": "انا هرد تاريخ كام.",
+          "wer": 1.0,
+          "cer": 0.2941,
+          "latency_ms": 1505.9,
+          "audio_s": 2.64,
+          "rtf": 0.57
+        },
+        {
+          "id": "ar_name",
+          "language": "ar",
+          "reference": "اسمي عمر",
+          "hypothesis": "اسمي عمر.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 881.5,
+          "audio_s": 1.92,
+          "rtf": 0.459
+        },
+        {
+          "id": "ar_thanks",
+          "language": "ar",
+          "reference": "شكراً جزيلاً على المساعدة",
+          "hypothesis": "شكرا جزيلة على المساعدة.",
+          "wer": 0.25,
+          "cer": 0.05,
+          "latency_ms": 944.4,
+          "audio_s": 3.14,
+          "rtf": 0.3
+        },
+        {
+          "id": "ar_caps",
+          "language": "ar",
+          "reference": "إنت بتعمل إيه بالظبط؟",
+          "hypothesis": "ونطبيت اي بزبتي.",
+          "wer": 1.0,
+          "cer": 0.6667,
+          "latency_ms": 3925.2,
+          "audio_s": 2.76,
+          "rtf": 1.422
+        },
+        {
+          "id": "ar_weather",
+          "language": "ar",
+          "reference": "الجو عامل إيه النهاردة؟",
+          "hypothesis": "الجو عامل إيه النهارد.",
+          "wer": 0.25,
+          "cer": 0.1,
+          "latency_ms": 949.6,
+          "audio_s": 3.1,
+          "rtf": 0.307
+        },
+        {
+          "id": "ar_joke",
+          "language": "ar",
+          "reference": "قوللي نكتة تضحكني",
+          "hypothesis": "قنين قتطن توفقني.",
+          "wer": 1.0,
+          "cer": 0.6,
+          "latency_ms": 12615.7,
+          "audio_s": 2.83,
+          "rtf": 4.455
+        },
+        {
+          "id": "ar_bye",
+          "language": "ar",
+          "reference": "مع السلامة، أشوفك بعدين",
+          "hypothesis": "مع السلامة أشوفك بعضيني.",
+          "wer": 0.5,
+          "cer": 0.15,
+          "latency_ms": 954.8,
+          "audio_s": 3.43,
+          "rtf": 0.278
+        },
+        {
+          "id": "ar_long",
+          "language": "ar",
+          "reference": "أنا عايز أعرف إنت تقدر تساعدني في إيه، وياريت تقولي بسرعة",
+          "hypothesis": "أنا عايز عرف أن التقدرون سعيدون في إيه. ويري التقولي بسرع.",
+          "wer": 0.7273,
+          "cer": 0.2979,
+          "latency_ms": 1114.1,
+          "audio_s": 6.14,
+          "rtf": 0.181
+        },
+        {
+          "id": "en_time",
+          "language": "en",
+          "reference": "What time is it right now?",
+          "hypothesis": "What time is it right now?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 905.0,
+          "audio_s": 2.35,
+          "rtf": 0.385
+        },
+        {
+          "id": "en_math",
+          "language": "en",
+          "reference": "What is seventeen plus twenty five?",
+          "hypothesis": "What is 17 plus 25?",
+          "wer": 0.5,
+          "cer": 0.6552,
+          "latency_ms": 917.8,
+          "audio_s": 2.93,
+          "rtf": 0.313
+        }
+      ]
+    }
+  }
+}

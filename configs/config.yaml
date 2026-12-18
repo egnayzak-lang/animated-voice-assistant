@@ -1,0 +1,75 @@
+# Animated voice assistant configuration.
+#
+# Every value here can be overridden: --config path/to/other.yaml for a whole
+# file, or --set section.key=value on the command line (headless.py). Only the
+# keys you include are replaced; the rest come from this file.
+
+audio:
+  sample_rate: 16000        # internal rate; the browser's audio is resampled to this
+  frame_ms: 20              # VAD frame
+  max_utterance_s: 20.0
+  input_gain: 1.0
+
+vad:
+  start_margin_db: 9.0      # speech starts this far above the tracked noise floor
+  end_margin_db: 5.0        # ... and ends when it falls back within this margin
+  hangover_ms: 450          # silence before the utterance is closed
+  min_speech_ms: 300        # anything shorter is discarded as a click
+  floor_window_frames: 200  # 4 s of history for the noise floor
+  floor_percentile: 20.0
+  initial_floor_db: -58.0
+
+stt:
+  model_size: base          # faster-whisper: tiny | base | small | medium
+  device: cpu
+  compute_type: int8
+  language: ar              # ar for Egyptian Arabic; en also works
+  beam_size: 1              # greedy: fastest, and what the latency numbers use
+  cpu_threads: 1
+  download_root: models
+  initial_prompt: "الجملة بالعامية المصرية."   # nudges Whisper towards dialect spellings
+  vad_filter: false
+
+llm:
+  backend: offline          # offline | openai  (openai = any OpenAI-compatible endpoint)
+  base_url: https://api.openai.com/v1
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY
+  temperature: 0.6
+  max_tokens: 220
+  timeout_s: 25.0
+  history_turns: 6
+  language: ar
+  system_prompt: >
+    You are a friendly voice assistant with an animated face. Answer in the
+    language the user speaks, in one or two short spoken sentences (no lists, no
+    markdown, no emoji). End every reply with an emotion tag on its own line:
+    one of [[emotion:happy]], [[emotion:neutral]], [[emotion:thinking]],
+    [[emotion:surprised]], [[emotion:sad]].
+
+tts:
+  backend: edge             # edge | null (null = silent stand-in for tests)
+  voice_ar: ar-EG-SalmaNeural      # Egyptian Arabic, female
+  voice_en: en-US-AriaNeural
+  rate: "+0%"
+  volume: "+0%"
+  pitch: "+0Hz"
+  max_clause_chars: 120     # longer replies are spoken clause by clause
+  timeout_s: 25.0
+
+face:
+  width: 480
+  height: 480
+  fps: 30
+  supersample: 2
+  show_hud: true
+  blink_interval_s: 3.6
+  blink_jitter_s: 1.4
+  seed: 7
+
+server:
+  host: 127.0.0.1
+  port: 8000
+  jpeg_quality: 78
+  face_fps_idle: 12
+  face_fps_active: 30

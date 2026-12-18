@@ -1,0 +1,16 @@
+[
+  {"id": "ar_greet", "language": "ar", "category": "greeting", "text": "السلام عليكم، إزيك النهاردة؟"},
+  {"id": "ar_time", "language": "ar", "category": "time", "text": "عايز أعرف الساعة كام دلوقتي"},
+  {"id": "ar_math", "language": "ar", "category": "math", "text": "احسب سبعتاشر زائد خمسة وعشرين"},
+  {"id": "ar_math2", "language": "ar", "category": "math", "text": "كام مية مقسوم على أربعة"},
+  {"id": "ar_date", "language": "ar", "category": "date", "text": "النهاردة تاريخ كام؟"},
+  {"id": "ar_name", "language": "ar", "category": "name", "text": "اسمي عمر"},
+  {"id": "ar_thanks", "language": "ar", "category": "thanks", "text": "شكراً جزيلاً على المساعدة"},
+  {"id": "ar_caps", "language": "ar", "category": "capabilities", "text": "إنت بتعمل إيه بالظبط؟"},
+  {"id": "ar_weather", "language": "ar", "category": "weather", "text": "الجو عامل إيه النهاردة؟"},
+  {"id": "ar_joke", "language": "ar", "category": "joke", "text": "قوللي نكتة تضحكني"},
+  {"id": "ar_bye", "language": "ar", "category": "goodbye", "text": "مع السلامة، أشوفك بعدين"},
+  {"id": "ar_long", "language": "ar", "category": "long", "text": "أنا عايز أعرف إنت تقدر تساعدني في إيه، وياريت تقولي بسرعة"},
+  {"id": "en_time", "language": "en", "category": "time", "text": "What time is it right now?"},
+  {"id": "en_math", "language": "en", "category": "math", "text": "What is seventeen plus twenty five?"}
+]

@@ -1,0 +1,82 @@
+{
+  "fps": 30,
+  "duration_s": 36.2,
+  "frames": 1085,
+  "user_voice": "ar-EG-ShakirNeural",
+  "turns": [
+    {
+      "user_text": "السلام عليكم. ازيك النهارد.",
+      "reply_text": "أهلاً بيك. أنا سامعك، اتكلم براحتك.",
+      "emotion": "happy",
+      "timings": {
+        "llm_first_token": 0.4,
+        "llm_stream": 0.5,
+        "e2e_first_audio": 1876.7,
+        "e2e_total": 1876.7,
+        "audio_duration": 5544.0,
+        "clauses": 1.0,
+        "stt": 1065.9
+      },
+      "clauses": [
+        {
+          "index": 0,
+          "text": "أهلاً بيك. أنا سامعك، اتكلم براحتك.",
+          "duration_s": 5.54,
+          "ttfb_ms": 550.7,
+          "synth_ms": 807.6
+        }
+      ]
+    },
+    {
+      "user_text": "عايز أعرف الساعة تكند الوقتي.",
+      "reply_text": "الساعة دلوقتي 1:54 بالليل.",
+      "emotion": "neutral",
+      "timings": {
+        "llm_first_token": 0.1,
+        "llm_stream": 0.2,
+        "e2e_first_audio": 3145.8,
+        "e2e_total": 3145.9,
+        "audio_duration": 5064.0,
+        "clauses": 1.0,
+        "stt": 1059.9
+      },
+      "clauses": [
+        {
+          "index": 0,
+          "text": "الساعة دلوقتي 1:54 بالليل.",
+          "duration_s": 5.06,
+          "ttfb_ms": 1770.8,
+          "synth_ms": 2083.2
+        }
+      ]
+    },
+    {
+      "user_text": "سكرا مع السلامة.",
+      "reply_text": "مع السلامة، لو احتجتني أنا هنا.",
+      "emotion": "sad",
+      "timings": {
+        "llm_first_token": 0.2,
+        "llm_stream": 0.2,
+        "e2e_first_audio": 2473.7,
+        "e2e_total": 2473.8,
+        "audio_duration": 3864.0,
+        "clauses": 1.0,
+        "stt": 993.9
+      },
+      "clauses": [
+        {
+          "index": 0,
+          "text": "مع السلامة، لو احتجتني أنا هنا.",
+          "duration_s": 3.86,
+          "ttfb_ms": 1153.7,
+          "synth_ms": 1477.7
+        }
+      ]
+    }
+  ],
+  "latency_used_in_timeline_ms": [
+    1876.7,
+    3145.8,
+    2473.7
+  ]
+}
