@@ -102,7 +102,7 @@
     ctx.beginPath();
     ctx.moveTo(innerX, innerY);
     ctx.quadraticCurveTo(innerX + side * 0.040 * W, topY, outerX, outerY);
-    ctx.quadraticCurveTo(innerX + side * 0.046 * W, topY + 0.016 * H, innerX, innerY + 0.011 * H);
+    ctx.quadraticCurveTo(innerX + side * 0.050 * W, topY + 0.018 * H, innerX + side * 0.004 * W, innerY + 0.012 * H);
     ctx.closePath();
   }
 
@@ -481,10 +481,10 @@
     ctx.quadraticCurveTo(0.502 * W, 0.521 * H, 0.511 * W, 0.514 * H);
     ctx.stroke();
 
-    ctx.fillStyle = "rgba(148,90,66,0.38)";
+    ctx.fillStyle = "rgba(148,90,66,0.22)";
     for (const side of [-1, 1]) {
       ctx.beginPath();
-      ctx.ellipse(0.5 * W + side * 0.020 * W, 0.532 * H, 0.0085 * W, 0.0055 * H, side * 0.4, 0, Math.PI * 2);
+      ctx.ellipse(0.5 * W + side * 0.019 * W, 0.531 * H, 0.0072 * W, 0.0045 * H, side * 0.4, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
@@ -563,8 +563,8 @@
     for (let i = N; i >= 0; i--) ctx.lineTo(seam[i][0], seam[i][1]);
     ctx.closePath();
     ctx.fillStyle = linear(ctx, cx, cy - bow * 2, cx, cy, [
-      [0, PALETTE.lipDark],
-      [1, PALETTE.lip],
+      [0, PALETTE.lip],
+      [1, PALETTE.lipDark],
     ]);
     ctx.fill();
 
