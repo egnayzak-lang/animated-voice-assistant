@@ -1,0 +1,13 @@
+{
+  "name": "animated-voice-assistant-renderer",
+  "private": true,
+  "description": "Offline renderer for the avatar: screenshots, frame-cost benchmark and the demo video",
+  "scripts": {
+    "stills": "node scripts/render_face.mjs stills",
+    "fps": "node scripts/render_face.mjs fps",
+    "video": "node scripts/render_face.mjs video"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.80"
+  }
+}

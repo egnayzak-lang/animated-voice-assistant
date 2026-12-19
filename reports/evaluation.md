@@ -8,7 +8,7 @@ are stored as JSON next to this file.
 
 ```
 python -m pytest
-120 passed
+101 passed
 ```
 
 No test needs a microphone, a speaker, a display or a network connection: the
@@ -76,15 +76,37 @@ recording.
 
 ## 5. Rendering cost
 
+The avatar is drawn with paths and gradients, so the cost is per shape, not per
+pixel. Measured with the offline renderer (Node, `@napi-rs/canvas`, the same
+`avatar.js` and `face-engine.js` the page loads):
+
 | operation | time |
 |---|---|
-| face frame, 480x480, first call (builds the static layers) | ~200 ms |
-| face frame, 480x480, steady state | 11 ms |
-| JPEG encode, quality 78 | ~3 ms |
-| lip-sync analysis of a 4 s clause | ~15 ms |
+| draw one 640x640 frame, mean over 600 frames | 0.50 ms |
+| p95 / max frame | 0.98 ms / 5.83 ms |
+| theoretical ceiling from the draw cost | ~2000 fps |
 
-At 30 fps the renderer uses about a third of one core, which is why the frame
-rate is capped at 30 while speaking and 12 while idle.
+In the browser (headless Chrome, page reporting its own numbers) the render loop
+runs at **60 fps with 0.3 ms of drawing per frame** - the refresh rate is the
+limit, not the renderer. The page shows that figure live in the latency card.
+
+## 5b. Avatar verification
+
+Stills were rendered from the same code the page runs and inspected:
+
+| state | file |
+|---|---|
+| idle, neutral | `reports/face_idle.png` |
+| happy | `reports/face_happy.png` |
+| thinking | `reports/face_thinking.png` |
+| surprised | `reports/face_surprised.png` |
+| a blink (eyes fully closed) | `reports/face_blink.png` |
+| mid-speech, mouth open on a real synthesised line | `reports/face_speaking.png` |
+| the page, captured mid-reply | `reports/ui_browser.png` |
+
+The speaking still is not a posed mouth: the renderer picks the frame of that
+line's viseme track where the mouth is widest open, so the shape in the
+screenshot is what the audio actually produced.
 
 ## 6. What a reviewer should try on a real machine
 

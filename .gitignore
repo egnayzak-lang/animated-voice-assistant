@@ -32,3 +32,6 @@ Thumbs.db
 # Local config with keys
 .env
 configs/local.yaml
+
+# Node (offline avatar renderer)
+node_modules/

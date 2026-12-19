@@ -55,35 +55,35 @@ def test_index_page_is_served(server_url):
     assert "app.js" in html
 
 
-def test_websocket_turn_streams_face_frames_and_audio(server_url):
+def test_websocket_turn_streams_events(server_url):
     async def scenario():
         async with websockets.connect(f"ws://{server_url}/ws", max_size=None) as ws:
             await ws.send(json.dumps({"type": "hello", "sample_rate": 48000}))
             await ws.send(json.dumps({"type": "text", "text": "السلام عليكم"}))
-            frames = 0
             events = []
             deadline = time.time() + 20
             while time.time() < deadline:
                 message = await asyncio.wait_for(ws.recv(), timeout=10)
-                if isinstance(message, bytes):
-                    frames += 1
-                    continue
+                if not isinstance(message, str):
+                    continue  # the page draws the face itself; no image frames
                 event = json.loads(message)
                 events.append(event)
-                if event["type"] == "timings" and frames >= 2:
+                if event["type"] == "timings":
                     break
-            return frames, events
+            return events
 
-    frames, events = asyncio.run(scenario())
+    events = asyncio.run(scenario())
     kinds = [event["type"] for event in events]
     assert "transcript" in kinds
     assert "reply" in kinds
     assert "audio" in kinds
     assert "timings" in kinds
-    assert frames >= 1
     reply = next(event for event in events if event["type"] == "reply")
     assert reply["text"]
     assert reply["emotion"] in {"happy", "neutral", "thinking", "surprised", "sad"}
+    audio = next(event for event in events if event["type"] == "audio")
+    assert "duration_ms" in audio
+    assert "track_fps" in audio or audio.get("mp3_b64") == ""
 
 
 def test_playback_ack_is_accepted(server_url):

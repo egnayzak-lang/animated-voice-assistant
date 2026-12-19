@@ -1,0 +1,10 @@
+{
+  "frames": 600,
+  "size": 640,
+  "mean_ms": 0.5,
+  "p50_ms": 0.42,
+  "p95_ms": 0.98,
+  "max_ms": 5.83,
+  "fps_from_mean": 1983,
+  "total_ms": 303
+}

@@ -1,5 +1,6 @@
-// The browser half of the assistant: microphone capture, face frames, audio
-// playback and the latency read-out. All the intelligence is on the server.
+// The browser half of the assistant: microphone capture, the avatar, audio
+// playback and the latency read-out. All the intelligence is on the server; all
+// the presentation is here.
 
 const faceCanvas = document.getElementById("face");
 const faceCtx = faceCanvas.getContext("2d");
@@ -12,6 +13,7 @@ const micButton = document.getElementById("mic");
 const stopButton = document.getElementById("stop");
 const sendButton = document.getElementById("send");
 const textInput = document.getElementById("text");
+const fpsEl = document.getElementById("fps");
 
 let ws = null;
 let audioContext = null;
@@ -20,16 +22,57 @@ let micNode = null;
 let micSource = null;
 let micOn = false;
 let nextPlayTime = 0;
-const pendingAudio = new Map();
 let replyText = "";
+let speakingUntil = 0;
 
-const STATUS_LABEL = {
-  idle: "جاهز",
-  listening: "بسمعك...",
-  thinking: "بفكر...",
-  speaking: "بتكلم",
-};
+const engine = new FaceEngine({ seed: 7 });
+engine.setStatus("idle");
 
+const STATUS_LABEL = { idle: "جاهز", listening: "بسمعك...", thinking: "بفكر...", speaking: "بتكلم" };
+
+// -- rendering ------------------------------------------------------------
+function sizeCanvas() {
+  const cssWidth = faceCanvas.clientWidth || 480;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pixels = Math.round(cssWidth * dpr);
+  if (faceCanvas.width !== pixels) {
+    faceCanvas.width = pixels;
+    faceCanvas.height = pixels;
+  }
+}
+
+let frames = 0;
+let fpsWindowStart = performance.now();
+let lastFrameMs = 0;
+
+function loop(nowMs) {
+  requestAnimationFrame(loop);
+  sizeCanvas();
+  const t = nowMs / 1000;
+
+  if (speakingUntil && nowMs / 1000 > speakingUntil) {
+    speakingUntil = 0;
+    engine.clearTrack();
+    engine.setStatus("idle");
+    setStatus("idle");
+  }
+
+  const state = engine.stateAt(t);
+  const started = performance.now();
+  Avatar.draw(faceCtx, state, faceCanvas.width);
+  lastFrameMs = performance.now() - started;
+
+  frames++;
+  if (nowMs - fpsWindowStart >= 1000) {
+    const fps = (frames * 1000) / (nowMs - fpsWindowStart);
+    if (fpsEl) fpsEl.textContent = `${fps.toFixed(0)} fps · ${lastFrameMs.toFixed(1)} ms/frame`;
+    frames = 0;
+    fpsWindowStart = nowMs;
+  }
+}
+requestAnimationFrame(loop);
+
+// -- websocket ------------------------------------------------------------
 function connect() {
   const proto = location.protocol === "https:" ? "wss" : "ws";
   ws = new WebSocket(`${proto}://${location.host}/ws`);
@@ -44,31 +87,19 @@ function connect() {
     micButton.disabled = true;
   };
   ws.onmessage = (event) => {
-    if (typeof event.data !== "string") {
-      const buffer = new Uint8Array(event.data);
-      if (buffer[0] === 1) drawFace(buffer.subarray(1));
-      return;
-    }
+    if (typeof event.data !== "string") return;
     handleMessage(JSON.parse(event.data));
   };
-}
-
-function drawFace(bytes) {
-  const blob = new Blob([bytes], { type: "image/jpeg" });
-  createImageBitmap(blob).then((bitmap) => {
-    if (faceCanvas.width !== bitmap.width) {
-      faceCanvas.width = bitmap.width;
-      faceCanvas.height = bitmap.height;
-    }
-    faceCtx.drawImage(bitmap, 0, 0);
-    bitmap.close();
-  }).catch(() => {});
 }
 
 function handleMessage(msg) {
   switch (msg.type) {
     case "state":
       setStatus(msg.state);
+      if (msg.state === "listening" || msg.state === "thinking") {
+        engine.clearTrack();
+        speakingUntil = 0;
+      }
       break;
     case "transcript":
       transcriptEl.textContent = msg.text || "(مفيش كلام مسموع)";
@@ -91,6 +122,7 @@ function handleMessage(msg) {
         chip.className = "emotion";
         chip.textContent = msg.emotion;
         replyEl.appendChild(chip);
+        engine.setEmotion(msg.emotion, performance.now() / 1000);
       }
       break;
     case "audio":
@@ -120,7 +152,7 @@ function setStatus(state) {
   statusEl.textContent = STATUS_LABEL[state] || state;
 }
 
-// -- audio playback -------------------------------------------------------
+// -- audio playback, and the mouth that follows it -------------------------
 function ensureAudioContext() {
   if (!audioContext) {
     audioContext = new (window.AudioContext || window.webkitAudioContext)();
@@ -145,15 +177,25 @@ async function enqueueAudio(msg) {
     const source = ctx.createBufferSource();
     source.buffer = buffer;
     source.connect(ctx.destination);
-    const startAt = Math.max(ctx.currentTime + 0.03, nextPlayTime);
+    const startAt = Math.max(ctx.currentTime + 0.04, nextPlayTime);
     nextPlayTime = startAt + buffer.duration;
     source.start(startAt);
-    const delay = Math.max(0, (startAt - ctx.currentTime) * 1000);
-    setTimeout(() => {
-      if (ws && ws.readyState === WebSocket.OPEN) {
-        ws.send(JSON.stringify({ type: "playback", chunk_id: msg.chunk_id }));
+
+    // The mouth runs off the audio clock: when this buffer is actually playing,
+    // the engine samples the track at (now - startAt).
+    const startWallMs = performance.now() + (startAt - ctx.currentTime) * 1000;
+    const apply = () => {
+      const elapsed = (performance.now() - startWallMs) / 1000;
+      if (elapsed < -0.02) {
+        setTimeout(apply, 8);
+        return;
       }
-    }, delay);
+      engine.setTrack(msg.track || [], msg.track_fps || 60, elapsed);
+      engine.setStatus("speaking");
+      speakingUntil = (startWallMs + buffer.duration * 1000) / 1000 + 0.25;
+      setStatus("speaking");
+    };
+    apply();
   } catch (err) {
     errorEl.textContent = "تعذر تشغيل الصوت: " + err.message;
   }
@@ -178,7 +220,6 @@ async function startMic() {
     if (ws && ws.readyState === WebSocket.OPEN && micOn) ws.send(event.data);
   };
   micSource.connect(micNode);
-  // Keep the node in the graph without echoing the microphone to the speakers.
   const silent = ctx.createGain();
   silent.gain.value = 0;
   micNode.connect(silent).connect(ctx.destination);
@@ -201,6 +242,9 @@ function stopMic() {
 micButton.addEventListener("click", () => (micOn ? stopMic() : startMic()));
 stopButton.addEventListener("click", () => {
   if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "stop" }));
+  engine.clearTrack();
+  engine.setStatus("idle");
+  speakingUntil = 0;
   if (audioContext) {
     nextPlayTime = audioContext.currentTime;
     audioContext.close();

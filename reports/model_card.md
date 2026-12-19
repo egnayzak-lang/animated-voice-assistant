@@ -11,7 +11,7 @@ pipeline of four components rather than one model, and each one is replaceable:
 | reply generation | offline rule-based backend, or any OpenAI-compatible chat model | CPU / network |
 | speech synthesis | edge-tts `ar-EG-SalmaNeural` (Egyptian Arabic) | network |
 | lip sync | envelope + spectral balance from the synthesised audio | CPU |
-| face | parametric 2D renderer (Pillow) | CPU |
+| face | layered 2D avatar, canvas paths and gradients | browser (and Node for stills/video) |
 
 ## Intended use
 
@@ -66,18 +66,28 @@ stripped from the text before it is spoken or shown, and a streaming stripper
 makes sure a half-arrived tag never appears on screen. If a backend forgets the
 tag, a small keyword heuristic guesses one; the default is `neutral`.
 
-The emotion changes brows, smile, eye opening and blush. It does not change the
-voice: edge-tts has one voice per locale here, and prosody control (SSML style)
-was not used.
+The emotion changes brows, smile, eye opening, blush and the accent colour of
+the speaking ring, easing in over 220 ms rather than snapping. It does not
+change the voice: edge-tts has one voice per locale here, and prosody control
+(SSML style) was not used.
+
+The face is a drawn character - paths with gradients, layered back to front -
+not a photograph and not a 3D model. That choice is what keeps it at 0.3-0.5 ms
+per frame on a CPU: no texture uploads, no mesh, no inference. The trade-off is
+that it cannot reproduce a specific person's likeness, and it is stylised rather
+than photoreal.
 
 ## Lip sync
 
 Not phoneme recognition. Two numbers are taken from the waveform per frame: the
 loudness envelope, normalised against the clip's own peak with a 35 dB range,
 smoothed with a fast attack and a slower release; and the balance of low against
-high spectral energy, which rounds or spreads the lips. It looks right at
-conversational speed and it is honest about what it is - there is no viseme
-classifier and no forced alignment.
+high spectral energy, which rounds or spreads the lips. The renderer turns those
+three numbers into a mouth shape with a cupid's bow, teeth and tongue, and the
+browser samples the track against its own audio clock, so the mouth cannot drift
+from the sound. It is honest about what it is: no viseme classifier, no forced
+alignment, and the shape for a given sound is a plausible blend rather than the
+measured viseme.
 
 ## Limits and failure modes
 

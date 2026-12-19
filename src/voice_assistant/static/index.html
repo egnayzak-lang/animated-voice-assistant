@@ -23,7 +23,7 @@
   }
   .app { display: grid; grid-template-columns: 480px minmax(320px, 1fr); gap: 20px; max-width: 1060px; width: 100%; align-items: start; }
   .face-wrap { position: relative; border-radius: 20px; overflow: hidden; background: #0e1624; box-shadow: 0 24px 60px rgba(0,0,0,.45); align-self: start; line-height: 0; }
-  canvas { display: block; width: 100%; height: auto; }
+  canvas { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; }
   .side { display: flex; flex-direction: column; gap: 14px; }
   .card { background: var(--panel); border: 1px solid #223047; border-radius: 16px; padding: 16px 18px; }
   .card h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: .08em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
@@ -60,7 +60,7 @@
 </head>
 <body>
 <div class="app">
-  <div class="face-wrap"><canvas id="face" width="480" height="480"></canvas></div>
+  <div class="face-wrap"><canvas id="face" width="640" height="640"></canvas></div>
   <div class="side">
     <div class="card">
       <div class="status"><span id="dot" class="dot"></span><span id="status">جاهز</span></div>
@@ -90,6 +90,7 @@
         <div class="chip">TTS أول صوت <b id="t-tts">–</b></div>
         <div class="chip">لأول صوت <b id="t-e2e">–</b></div>
         <div class="chip">إجمالي <b id="t-total">–</b></div>
+        <div class="chip">الرسم <b id="fps">–</b></div>
       </div>
       <div class="hint" style="margin-top:10px">«لأول صوت» من لحظة سكوتك لحد ما أول جزء من الرد جاهز يتشغل.</div>
     </div>
@@ -104,6 +105,8 @@
     </div>
   </div>
 </div>
+<script src="/static/avatar.js"></script>
+<script src="/static/face-engine.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

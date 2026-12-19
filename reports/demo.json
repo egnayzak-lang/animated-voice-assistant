@@ -1,7 +1,6 @@
 {
   "fps": 30,
-  "duration_s": 32.94,
-  "frames": 988,
+  "duration_s": 34.22,
   "user_voice": "ar-EG-ShakirNeural",
   "turns": [
     {
@@ -11,42 +10,42 @@
       "timings": {
         "llm_first_token": 0.4,
         "llm_stream": 0.5,
-        "e2e_first_audio": 1832.4,
-        "e2e_total": 1832.5,
+        "e2e_first_audio": 1785.3,
+        "e2e_total": 1785.3,
         "audio_duration": 5544.0,
         "clauses": 1.0,
-        "stt": 1041.6
+        "stt": 1043.6
       },
       "clauses": [
         {
           "index": 0,
           "text": "أهلاً بيك. أنا سامعك، اتكلم براحتك.",
           "duration_s": 5.54,
-          "ttfb_ms": 551.5,
-          "synth_ms": 787.5
+          "ttfb_ms": 500.4,
+          "synth_ms": 738.2
         }
       ]
     },
     {
       "user_text": "عايز أعرف الساعة تكند الوقتي.",
-      "reply_text": "الساعة دلوقتي 2:00 بالليل.",
+      "reply_text": "الساعة دلوقتي 2:10 بالليل.",
       "emotion": "neutral",
       "timings": {
         "llm_first_token": 0.1,
         "llm_stream": 0.2,
-        "e2e_first_audio": 2469.3,
-        "e2e_total": 2469.4,
-        "audio_duration": 3336.0,
+        "e2e_first_audio": 2747.1,
+        "e2e_total": 2747.1,
+        "audio_duration": 4368.0,
         "clauses": 1.0,
-        "stt": 1127.6
+        "stt": 1106.2
       },
       "clauses": [
         {
           "index": 0,
-          "text": "الساعة دلوقتي 2:00 بالليل.",
-          "duration_s": 3.34,
-          "ttfb_ms": 1004.0,
-          "synth_ms": 1339.9
+          "text": "الساعة دلوقتي 2:10 بالليل.",
+          "duration_s": 4.37,
+          "ttfb_ms": 1339.9,
+          "synth_ms": 1638.7
         }
       ]
     },
@@ -56,27 +55,27 @@
       "emotion": "sad",
       "timings": {
         "llm_first_token": 0.2,
-        "llm_stream": 0.3,
-        "e2e_first_audio": 1663.4,
-        "e2e_total": 1663.5,
+        "llm_stream": 0.2,
+        "e2e_first_audio": 1684.4,
+        "e2e_total": 1684.5,
         "audio_duration": 3864.0,
         "clauses": 1.0,
-        "stt": 993.8
+        "stt": 1024.7
       },
       "clauses": [
         {
           "index": 0,
           "text": "مع السلامة، لو احتجتني أنا هنا.",
           "duration_s": 3.86,
-          "ttfb_ms": 473.2,
-          "synth_ms": 667.3
+          "ttfb_ms": 439.8,
+          "synth_ms": 657.5
         }
       ]
     }
   ],
   "latency_used_in_timeline_ms": [
-    1832.4,
-    2469.3,
-    1663.4
+    1785.3,
+    2747.1,
+    1684.4
   ]
 }
