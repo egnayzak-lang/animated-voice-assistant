@@ -58,9 +58,8 @@ measured latencies as the gap between the end of each user turn and the start of
 the reply. It is not a mock-up: the face you see is rendered from the audio you
 hear.
 
-Turn 2 is the slowest because the reply contains a clock reading that edge-tts
-takes longer to synthesise; the spread between turns is synthesis, not
-recognition.
+The spread between turns (1.7-2.5 s) is synthesis and network variance, not
+recognition: the three transcripts took a similar time to produce.
 
 ## 4. The browser
 
